@@ -148,16 +148,17 @@ Deno.serve(async (req) => {
     return new Response("Method not allowed", { status: 405, headers: CORS_HEADERS });
   }
 
-  const authHeader = req.headers.get("Authorization");
-  if (!authHeader) return jsonResponse({ error: "Yetkilendirme gerekli" }, 401);
+  const jwt = req.headers.get("Authorization")?.replace(/^Bearer /i, "");
+  if (!jwt) return jsonResponse({ error: "Yetkilendirme gerekli" }, 401);
 
-  const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
-    global: { headers: { Authorization: authHeader } },
-  });
+  // TUZAK: kullanıcının oturumunu bu istemcinin başlığına koyma (`global.headers`).
+  // service-role anahtarını ezer; istekler kullanıcı adına gider ve
+  // kredi düşme ile cevap kaydı reddedilir.
+  const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+  } = await supabase.auth.getUser(jwt);
   if (!user) return jsonResponse({ error: "Geçersiz oturum" }, 401);
 
   const { question: rawQuestion } = await req.json();
