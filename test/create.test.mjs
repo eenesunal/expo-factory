@@ -2,7 +2,7 @@
 // Çalıştır: npm test
 import assert from "node:assert/strict";
 import test from "node:test";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { applyVars, generate, loadUnits, mergeInto, parseDep, resolveSelection } from "../create.mjs";
@@ -104,6 +104,22 @@ test("mergeInto dizileri birleştirir, objeleri derin birleştirir", () => {
 
 test("applyVars bilinmeyen placeholder'ı olduğu gibi bırakır", () => {
   assert.equal(applyVars("__APP_NAME__ / __YOK__", { APP_NAME: "Test" }), "Test / __YOK__");
+});
+
+// Hata yalnız canlıda görünüyordu: kullanıcının Authorization başlığı service-role
+// anahtarını eziyor, hesap silme ve kredi düşme reddediliyordu — bu yüzden test.
+test("edge function'lar service-role istemcisine kullanıcının oturumunu koymaz", async () => {
+  let checked = 0;
+  for (const dir of ["core", "modules"]) {
+    const root = new URL(`../${dir}/`, import.meta.url);
+    for (const path of await readdir(root, { recursive: true })) {
+      if (!/supabase[\\/]functions[\\/].+\.ts$/.test(path)) continue;
+      const code = await readFile(new URL(path.replaceAll("\\", "/"), root), "utf8");
+      assert.doesNotMatch(code, /SERVICE_ROLE_KEY,\s*\{[^;]*Authorization/, path);
+      checked++;
+    }
+  }
+  assert.ok(checked >= 4, `beklenenden az fonksiyon: ${checked}`);
 });
 
 // --- uçtan uca üretim ---
