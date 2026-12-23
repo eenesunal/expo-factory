@@ -4,9 +4,9 @@
   "dependsOn": ["app-shell"],
   "envVars": [],
   "packageDependencies": [
-    "expo-notifications@~57.0.6",
-    "expo-background-task@~57.0.5",
-    "expo-task-manager@~57.0.5"
+    "expo-notifications@~58.1.12",
+    "expo-background-task@~58.0.16",
+    "expo-task-manager@~58.0.17"
   ],
   "filesToCopy": ["src"],
   "appJson": {

@@ -5,12 +5,12 @@ import {
   FlatList,
   KeyboardAvoidingView,
   Platform,
-  SafeAreaView,
   StyleSheet,
   Text,
   TextInput,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { PressableScale } from "../components/PressableScale";
 import { sendMessage, useChat } from "../lib/chat";
 import type { RootStackParamList } from "../lib/navigation";
@@ -46,7 +46,7 @@ export function ChatScreen() {
           keyExtractor={(item) => String(item.id)}
           contentContainerStyle={styles.list}
           ListEmptyComponent={
-            loading ? null : (
+            loading ? undefined : (
               <Text style={{ color: colors.inkSoft, fontSize: fontSizes.body }}>Henüz mesaj yok.</Text>
             )
           }

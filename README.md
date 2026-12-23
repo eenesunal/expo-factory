@@ -79,7 +79,7 @@ adımlarını (App Store Connect, Railway, Google Cloud...) açıkça yazar.
   "description": "Kamera ile QR / barkod okuma ekranı",
   "dependsOn": [],
   "envVars": [],
-  "packageDependencies": ["expo-camera@~57.0.5"],
+  "packageDependencies": ["expo-camera@~58.0.15"],
   "filesToCopy": ["src"],
   "schemaFragment": "schema.sql",
   "appJson": { "plugins": [["expo-camera", { "cameraPermission": "..." }]] },
@@ -228,7 +228,7 @@ Kullanıcıya gösterilen adı `name` ile değiştirmeye çalışma —
 ## Bilinen sınırlar
 
 - Üretilen proje **derlenerek** doğrulanmadı (her modül için `npm install` +
-  `tsc` çalıştırmak gerekiyor). Paket sürümleri Expo SDK 57'ye göre sabitlendi;
+  `tsc` çalıştırmak gerekiyor). Paket sürümleri Expo SDK 58'e göre sabitlendi;
   başka bir SDK'ya geçerken `npx expo install --fix` çalıştır.
 - `modules/media-render`'ın Docker imajı bu repoda build edilmedi; kaynağı
   üretimde çalışan koddan alındı. Deploy etmeden önce

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { FlatList, RefreshControl, SafeAreaView, StyleSheet, Text, View } from "react-native";
+import { FlatList, RefreshControl, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { LikeButton } from "../components/LikeButton";
 import { commentCounts, fetchPosts, PAGE_SIZE, type Post } from "../lib/feed";
 import { likeCounts } from "../lib/likes";
@@ -63,7 +64,7 @@ export function FeedScreen() {
         onEndReached={loadMore}
         onEndReachedThreshold={0.5}
         ListEmptyComponent={
-          refreshing ? null : (
+          refreshing ? undefined : (
             <Text style={{ color: colors.inkSoft, fontSize: fontSizes.body, padding: 24 }}>
               Henüz gönderi yok.
             </Text>

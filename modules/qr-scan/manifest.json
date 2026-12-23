@@ -3,7 +3,7 @@
   "description": "Kamera ile QR / barkod okuma ekranı",
   "dependsOn": [],
   "envVars": [],
-  "packageDependencies": ["expo-camera@~57.0.5"],
+  "packageDependencies": ["expo-camera@~58.0.15"],
   "filesToCopy": ["src"],
   "appJson": {
     "plugins": [

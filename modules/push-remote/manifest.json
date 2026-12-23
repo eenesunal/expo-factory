@@ -3,7 +3,7 @@
   "description": "Sunucudan kullanıcıya uzaktan push bildirimi (push token kaydı + Expo push API'sine gönderen edge function)",
   "dependsOn": [],
   "envVars": ["PUSH_ADMIN_SECRET"],
-  "packageDependencies": ["expo-constants@~57.0.1", "expo-device@~57.0.1"],
+  "packageDependencies": ["expo-constants@~58.0.16", "expo-device@~58.0.5"],
   "filesToCopy": ["src", "supabase"],
   "schemaFragment": "schema.sql",
   "appJson": {},

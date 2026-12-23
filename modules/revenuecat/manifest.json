@@ -7,7 +7,7 @@
     "EXPO_PUBLIC_REVENUECAT_ANDROID_KEY",
     "REVENUECAT_WEBHOOK_SECRET"
   ],
-  "packageDependencies": ["react-native-purchases@^10.4.3"],
+  "packageDependencies": ["react-native-purchases@^10.16.2"],
   "filesToCopy": ["src", "supabase"],
   "appJson": {},
   "navigationScreens": [],

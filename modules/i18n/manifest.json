@@ -3,7 +3,7 @@
   "description": "Çoklu dil (varsayılan TR + EN): tipli sözlükler, {değişken} + tekil/çoğul, cihaz dili algılama, elle seçilen dili saklama",
   "dependsOn": [],
   "envVars": [],
-  "packageDependencies": ["expo-localization@~57.0.0"],
+  "packageDependencies": ["expo-localization@~58.0.5"],
   "filesToCopy": ["src"],
   "appJson": {
     "plugins": ["expo-localization"]

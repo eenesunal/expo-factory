@@ -3,7 +3,7 @@
   "description": "Galeriden/kameradan görsel seçip Supabase Storage'a yükleme (sıkıştırmalı), avatar örneğiyle",
   "dependsOn": [],
   "envVars": [],
-  "packageDependencies": ["expo-image-picker@~57.0.5"],
+  "packageDependencies": ["expo-image-picker@~58.0.10"],
   "filesToCopy": ["src"],
   "schemaFragment": "schema.sql",
   "appJson": {

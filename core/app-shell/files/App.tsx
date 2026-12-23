@@ -93,7 +93,9 @@ export default function App() {
     <SafeAreaProvider>
       <StatusBar style={scheme === "dark" ? "light" : "dark"} />
       <NavigationContainer ref={navigationRef}>
-        <Stack.Navigator screenOptions={{ headerShown: false }}>
+        {/* statusBarStyle: iPhone'da saat ve pilin rengini <StatusBar> değil açık
+            ekran belirler; söylenmezse telefonun temasına uyar. */}
+        <Stack.Navigator screenOptions={{ headerShown: false, statusBarStyle: scheme === "dark" ? "light" : "dark" }}>
           <Stack.Screen name="Home" component={HomeScreen} />
           <Stack.Screen name="Account" component={AccountScreen} />
           <Stack.Screen name="Auth" component={AuthRoute} />

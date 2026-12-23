@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { ActivityIndicator, SafeAreaView, StyleSheet, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, StyleSheet, Text, TextInput, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { PressableScale } from "../components/PressableScale";
 import { confirmEmailAuth, startEmailAuth, type StartAuthMode } from "../lib/auth";
 import { useTheme } from "../theme";

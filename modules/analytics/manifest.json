@@ -3,7 +3,7 @@
   "description": "Olay takibi (PostHog) — ince bir track() sarmalayıcı, soyutlama katmanı yok",
   "dependsOn": [],
   "envVars": ["EXPO_PUBLIC_POSTHOG_KEY", "EXPO_PUBLIC_POSTHOG_HOST"],
-  "packageDependencies": ["posthog-react-native@^3.3.9"],
+  "packageDependencies": ["posthog-react-native@^3.3.9", "react-native-svg@15.16.0"],
   "filesToCopy": ["src"],
   "appJson": {},
   "navigationScreens": [],

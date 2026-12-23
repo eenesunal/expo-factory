@@ -31,7 +31,8 @@ export const linking: LinkingOptions<RootStackParamList> = {
 // Paylaşılabilir bir link üretmek için — universal link kurulmadıysa custom
 // scheme'e düşer.
 export function shareableUrl(path: string): string {
-  const domain = "__DOMAIN__";
+  // `string` yazılmazsa TS aşağıdaki karşılaştırmayı hata sayıyor.
+  const domain: string = "__DOMAIN__";
   return domain && domain !== "example.com"
     ? `https://${domain}/${path.replace(/^\//, "")}`
     : Linking.createURL(path);

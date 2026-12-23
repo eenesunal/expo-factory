@@ -3,7 +3,7 @@
   "description": "Konum izni + okunabilir yer adı + \"yakındakiler\" sorgusu (Haversine, PostGIS gerekmez)",
   "dependsOn": [],
   "envVars": [],
-  "packageDependencies": ["expo-location@~57.0.5"],
+  "packageDependencies": ["expo-location@~58.0.24"],
   "filesToCopy": ["src"],
   "schemaFragment": "schema.sql",
   "appJson": {
