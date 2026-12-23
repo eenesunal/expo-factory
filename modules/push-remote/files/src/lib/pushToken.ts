@@ -5,8 +5,9 @@ import { Platform } from "react-native";
 import { reportError } from "./reportError";
 import { isSupabaseConfigured, supabase } from "./supabase";
 
-// Oturum kurulduktan SONRA, uygulama açılışında çağır. Token cihaz/kurulum
-// başına değişir — her açılışta upsert etmek en güvenlisi.
+// Oturum kurulduktan SONRA, uygulama açılışında ve hesaba girilince çağır.
+// Token cihaz/kurulum başına değişir; kayıt o an açık olan hesaba geçer
+// (schema.sql > register_push_token).
 export async function registerPushToken(): Promise<{ token: string | null; error: string | null }> {
   if (!isSupabaseConfigured || !supabase) return { token: null, error: "Supabase yapılandırılmamış." };
   // Simülatör/emülatörde push token alınamaz — hata değil, sessizce çık.
@@ -42,12 +43,7 @@ export async function registerPushToken(): Promise<{ token: string | null; error
   } = await supabase.auth.getUser();
   if (!user) return { token, error: "Oturum gerekli." };
 
-  const { error } = await supabase
-    .from("push_tokens")
-    .upsert(
-      { user_id: user.id, expo_push_token: token, platform: Platform.OS, updated_at: new Date().toISOString() },
-      { onConflict: "expo_push_token" }
-    );
+  const { error } = await supabase.rpc("register_push_token", { p_token: token, p_platform: Platform.OS });
 
   return { token, error: error ? "Push token kaydedilemedi." : null };
 }

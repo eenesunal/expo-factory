@@ -40,8 +40,10 @@ bildirime dokununca o ekrana gider.
 
 ## Token yaşam döngüsü
 
-- Oturum kurulduktan sonra her açılışta `registerPushToken()` çağır — token
-  cihaz/kurulum başına değişir, upsert ediyoruz.
+- Oturum kurulduktan sonra her açılışta **ve hesaba girilince**
+  `registerPushToken()` çağır — token cihaz/kurulum başına değişir, kayıt o an
+  açık olan hesaba geçer. Girişte çağırmazsan telefon bir sonraki açılışa kadar
+  eski (anonim) kimliğe kayıtlı kalır, hesaba giden bildirimleri almaz.
 - Çıkışta `unregisterPushToken()` çağır, yoksa aynı cihazdaki bir sonraki
   kullanıcı önceki hesabın bildirimlerini alır.
 - `send-push`, `DeviceNotRegistered` dönen ölü token'ları otomatik siler.

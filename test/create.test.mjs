@@ -205,6 +205,12 @@ test("üretim: parametreli rota ve bağımlılık zinciri", async () => {
     assert.ok(schema.indexOf("function public.add_credit") < schema.indexOf("function public.redeem_referral"));
     assert.match(schema, /create extension if not exists vector/);
 
+    // Telefon başka bir kimliğe kayıtlıyken push_tokens'a doğrudan yazmayı RLS
+    // reddediyor, bildirimler hesaba ulaşmıyordu: kayıt bu işlevle yapılmalı.
+    assert.match(schema, /function public\.register_push_token\(p_token text, p_platform text\)[^;]*security definer/);
+    const push = await readFile(join(target, "src", "lib", "pushToken.ts"), "utf8");
+    assert.match(push, /\.rpc\("register_push_token", \{ p_token: token, p_platform: /);
+
     const env = await readFile(join(target, ".env.example"), "utf8");
     assert.match(env, /OPENAI_API_KEY=/);
     assert.doesNotMatch(env, /REVENUECAT/);

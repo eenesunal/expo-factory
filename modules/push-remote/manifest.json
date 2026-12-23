@@ -13,6 +13,6 @@
     "Android: `eas credentials` ile FCM V1 service account key'ini yükle (Firebase Console'dan indirilen JSON).",
     "`supabase secrets set PUSH_ADMIN_SECRET=<rastgele-secret>` ve `supabase functions deploy send-push --no-verify-jwt`.",
     "send-push SUNUCUDAN SUNUCUYA bir fonksiyon — uygulamadan ASLA çağırma, secret'ı uygulamaya gömme. Cron/admin script'inden çağır.",
-    "Uygulama açılışında (oturum kurulduktan sonra) `registerPushToken()` çağır — token cihaz/kurulum başına değişir."
+    "Uygulama açılışında (oturum kurulduktan sonra) ve hesaba girilince `registerPushToken()` çağır — token cihaz/kurulum başına değişir, kayıt o an açık olan hesaba geçer."
   ]
 }
