@@ -1,10 +1,22 @@
 import * as AppleAuthentication from "expo-apple-authentication";
 import * as Google from "expo-auth-session/providers/google";
 import { Platform } from "react-native";
+import { reportError } from "./reportError";
 import { isSupabaseConfigured, supabase } from "./supabase";
 
 export const isAppleSignInAvailable = () =>
   Platform.OS === "ios" ? AppleAuthentication.isAvailableAsync() : Promise.resolve(false);
+
+// useGoogleSignIn, bu platformun client ID'si yoksa render sırasında istisna FIRLATIR
+// (expo-auth-session invariant'ı) — ekranın tamamı çöker. Hook'u yalnız bu true iken
+// mount edilen ayrı bir bileşende çağır (koşullu hook çağrılamaz).
+export const isGoogleSignInConfigured = Boolean(
+  Platform.select({
+    ios: process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID,
+    android: process.env.EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID,
+    default: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID,
+  })
+);
 
 // ÖNEMLİ — anonim oturumdaki veri:
 // signInWithIdToken YENİ bir oturum açar; mevcut anonim kullanıcının verisi
@@ -39,12 +51,13 @@ export async function signInWithApple(): Promise<{ error: string | null }> {
   } catch (err) {
     // Kullanıcı dialogu kapattıysa hata gösterme.
     if ((err as { code?: string }).code === "ERR_REQUEST_CANCELED") return { error: null };
-    console.error("Apple girişi hatası:", err);
+    reportError("Apple girişi hatası", err);
     return { error: "Giriş yapılamadı. Lütfen tekrar dene." };
   }
 }
 
 // Google native akışı bir hook gerektiriyor (redirect'i AuthSession yönetiyor).
+// DİKKAT: yalnız isGoogleSignInConfigured true iken mount edilen bileşende çağır.
 // Kullanım:
 //   const { promptAsync, ready } = useGoogleSignIn();
 //   <Button disabled={!ready} onPress={() => promptAsync()} />

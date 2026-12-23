@@ -33,7 +33,8 @@ npx expo start
 
 ```
 core/          # her projede var, seçilebilir değil
-  app-shell/       navigation, tema, PressableScale, AnimatedModal, açılış akışı
+  app-shell/       navigation, tema, PressableScale, AnimatedModal, açılış akışı,
+                   reportError() (hata takibi için tek geçiş noktası)
   auth/            Supabase anonim oturum + e-posta OTP + hesap silme
   eas-setup/       eas.json + .env'i EAS'a yükleyen script
   notifications/   yerel/zamanlanmış bildirim + bildirimden ekrana yönlendirme
@@ -44,9 +45,11 @@ modules/       # seçtiğin kadarı
   auth-providers   Sign in with Apple + Google
   credits          tüketilebilir kredi sistemi (atomik harcama/ekleme)
   deep-linking     paylaşılan linkten doğru ekrana düşme
+  error-tracking   Sentry ile crash/exception takibi + alert kuralları
   feed             gönderi + yorum akışı            → likes
   file-upload      Supabase Storage'a görsel yükleme
   geolocation      konum izni + "yakındakiler" (Haversine, PostGIS'siz)
+  i18n             çoklu dil (TR + EN): tipli sözlük, çoğul, cihaz dili
   leaderboard      herhangi bir skora göre sıralama
   likes            entity_id bazlı beğeni + en çok beğenilenler
   media-render     sunucuda paylaşılabilir görsel/video (Docker + ffmpeg)
@@ -205,7 +208,13 @@ Connect erişimi olan kişi tarafından yapılabilir, otomatikleştirilemez ve o
 yoksa uygulama **sonsuza dek** splash ekranında kalır. `App.tsx` bunu 8 saniyelik
 bir timeout + `.catch()` ile sarıyor. Aynı deseni açılışta beklediğin başka her
 şey (font yükleme, remote config) için tekrarla.
-→ `core/auth`, `core/app-shell`
+
+Ama dikkat: o `.catch()` uygulamayı kurtarırken hatayı da yutuyor ve production
+build'de `console.error` hiçbir yere gitmiyor. Kullanıcıda belirti "açılıyor ama
+boş" oluyor — tuzak #1'in ürettiği belirtinin aynısı. Bu yüzden yakalanan her
+hata `reportError()`'dan geçiyor; `modules/error-tracking` seçilirse aynı çağrılar
+Sentry'ye de gidiyor.
+→ `core/auth`, `core/app-shell`, `modules/error-tracking`
 
 ### 10. `app.json` > `name`, Xcode target adıyla eşleşmeli
 
@@ -227,7 +236,7 @@ Kullanıcıya gösterilen adı `name` ile değiştirmeye çalışma —
   çıktıyı **gözle** kontrol et (font eksikse metin boş kutucuk çıkar).
 - `deep-linking` modülü `App.tsx`'e `linking` prop'unu otomatik eklemiyor —
   o tek satırı elle ekle (modül README'sinde yazılı).
-- Tüm kullanıcıya dönük metinler ve yorumlar Türkçe.
+- Tüm kullanıcıya dönük metinler ve yorumlar Türkçe. Çoklu dil için `modules/i18n`; core ekranlarının metinleri henüz `t()`'ye taşınmadı.
 
 ## Lisans
 
